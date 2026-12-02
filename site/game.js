@@ -184,9 +184,15 @@
     const title = h('h1', { tabindex: '-1' }, 'Your interview questions');
     const map = h('div', { class: 'map' });
     const trav = pair('traveller');
+    // Until someone has opened a question, the next one pulses gently, and tapping the traveller walks there.
+    const hint = stops.some(o => o.seen) ? null : stops[0];
+    // The next question not yet finished, after the one the traveller is standing at.
+    const upNext = () => { const open = stops.filter((o, i) => !o.done && i !== here); return open.find(o => stops.indexOf(o) > here) || open[0] || null; };
+    trav.classList.add('tappable');
+    trav.addEventListener('click', () => { const s = upNext(); if (s) go(s); });
     const list = h('div', { role: 'group', 'aria-label': 'Questions' });
     const nodes = stops.map(s => {
-      const btn = h('button', { type: 'button', class: `node${s.done ? ' done' : ''}`, onclick: () => go(s) },
+      const btn = h('button', { type: 'button', class: `node${s.done ? ' done' : ''}${s === hint ? ' next' : ''}`, onclick: () => go(s) },
         h('span', { class: 'patch', html: motif(s.id) }), h('span', { class: 'bubble' }, part(s.el, 'question').textContent),
         s.done ? h('small', { class: 'asked' }, s.rating ? `Scored ${s.rating}/5` : 'Asked') : null);
       list.append(btn);
@@ -258,7 +264,7 @@
     const after = h('div', { class: 'after row' });
     if (!left) after.append(h('a', { class: 'btn', href: '#/end' }, 'See the scoreboard'));
 
-    game.replaceChildren(h('div', { class: 'intro' }, title, h('p', {}, 'Choose a question to ask.')), map, after);
+    game.replaceChildren(h('div', { class: 'intro' }, title, h('p', {}, 'Tap a question to walk there.')), map, after);
     layout();
     narrow.addEventListener('change', layout);
     cleanup = () => narrow.removeEventListener('change', layout);
@@ -289,7 +295,7 @@
       h('div', { class: 'ends', 'aria-hidden': 'true' }, h('span', {}, 'Not relevant at all'), h('span', {}, 'Extremely relevant')));
   }
   function stopView(s) {
-    here = stops.indexOf(s); sewn = Math.max(sewn, share(here));
+    here = stops.indexOf(s); sewn = Math.max(sewn, share(here)); s.seen = true;
     const el = s.el, name = s.name;
     const title = h('h2', { tabindex: '-1' }, part(el, 'question').textContent);
     const us = pair('pair');
@@ -416,7 +422,7 @@
       rejectArea(),
       h('div', { class: 'again' }, h('p', {}, 'Want to play as someone else?'), h('button', { type: 'button', class: 'btn quiet', onclick: () => {
         // Everything lives in memory only, so starting over just clears it.
-        stops.forEach(o => { o.done = false; o.stage = 0; o.rating = 0; });
+        stops.forEach(o => { o.done = false; o.stage = 0; o.rating = 0; o.seen = false; });
         at = sewn = 0.03; here = -1;
         player = PLAYERS.find(p => p.id === 'veronika'); picked = false;
         location.hash = '#/who';

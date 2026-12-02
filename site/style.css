@@ -93,6 +93,9 @@ mark { font-weight: 650; color: inherit; padding: .05em .15em; margin: 0 -.1em; 
 .node small { background: var(--cloth); width: fit-content; margin: 4px auto 0; padding-inline: 3px; display: block; font-size: .86rem; color: var(--soft); line-height: 1.35; }
 .traveller { position: absolute; width: 92px; transform: translate(-50%, -100%); z-index: 2; pointer-events: none; display: flex; align-items: flex-end; }
 .traveller.left { transform: translate(-50%, -100%) scaleX(-1); }
+.traveller.tappable { pointer-events: auto; cursor: pointer; }
+.node.next .patch { animation: pulse 1.8s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(139, 66, 230, .45); } 70% { box-shadow: 0 0 0 14px rgba(0, 0, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); } }
 .me { width: 52px; flex: none; } .dog { width: 40px; flex: none; margin-left: -2px; }
 .me svg, .dog svg { display: block; width: 100%; height: auto; overflow: visible; }
 .after { margin-top: 20px; }
@@ -126,7 +129,7 @@ h2.lbl, h3.lbl { font-family: inherit; }
 .node small.asked { color: var(--orange-ink); font-weight: 650; }
 .asking { flex: 1; min-width: 0; padding: 18px 22px; background: #fff; border: 1px solid #c9d1dc; border-radius: 12px; position: relative; }
 .asking::after { content: ""; position: absolute; right: -8px; bottom: 26px; width: 14px; height: 14px; background: #fff; border: solid #c9d1dc; border-width: 1px 1px 0 0; transform: rotate(45deg); }
-.stop-head .asking h2 { font-size: clamp(1.35rem, 4.2vw, 2rem); }
+.stop-head .asking h2 { font-size: clamp(1.35rem, 3.2vw, 1.75rem); overflow-wrap: break-word; hyphens: auto; }
 .stop > .stop-head > h1 { font-size: clamp(2rem, 6vw, 2.7rem); color: var(--blue); }
 .answer p + p { margin-top: .7em; }
 .answer ul { margin: 0; padding-left: 1.2em; }
@@ -214,6 +217,19 @@ h2.lbl, h3.lbl { font-family: inherit; }
   .map { max-width: 480px; margin-inline: auto; }
 }
 @media (max-width: 640px) {
+  /* Phones: one step smaller everywhere, so the question bubble and cards fit the screen. */
+  body { font-size: 1rem; }
+  .landing h1 { font-size: 2.1rem; }
+  .subtitle { font-size: 1.05rem; }
+  .casting h1, .intro h1 { font-size: 1.6rem; }
+  .stop > .stop-head > h1 { font-size: 1.75rem; }
+  .stop-head { gap: 10px; }
+  .stop-head .asking h2 { font-size: 1.2rem; }
+  .asking { padding: 14px 16px; }
+  .pair .me { width: 40px; } .pair .dog { width: 30px; }
+  .cloth, .scorecard { padding: 16px; }
+  .scorecard h3 { font-size: 1.05rem; }
+  .decision { font-size: 1.5rem; }
   .brand { font-size: .98rem; max-width: 9.5em; }
   .cast { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .pick .art { width: 62px; }
