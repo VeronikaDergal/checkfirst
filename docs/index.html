@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>You're the interviewer</title>
+  <meta name="description" content="Veronika Dergal's application for the Product Builder role at Checkfirst">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="You're the interviewer">
+  <meta property="og:description" content="Veronika Dergal's application for the Product Builder role at Checkfirst. Four questions, real stories, and your decision at the end.">
+  <meta property="og:url" content="https://veronikadergal.github.io/checkfirst/">
+  <meta property="og:image" content="https://veronikadergal.github.io/checkfirst/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script src="analytics.js?v=1" defer></script>
+  <script src="game.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip" href="text.html">Read the plain-text version</a>
+  <header class="bar">
+    <a class="brand" href="#">You're the interviewer</a>
+    <a id="back" href="#">Back to intro</a>
+  </header>
+  <main id="game" hidden></main>
+  <p id="live" class="sr" aria-live="polite"></p>
+  <div id="source"><article id="story">
+
+  <section data-screen="intro">
+    <p data-part="eyebrow">Veronika Dergal · Application for the Product Builder role at Checkfirst</p>
+    <h1>You're the interviewer</h1>
+    <p data-part="subtitle">Four questions, real stories, and your decision at the end. <strong class="game-line">It's a game (kind of).</strong></p>
+    <div data-part="letter">
+      <section>
+        <h2>Why this role</h2>
+        <p>Product Builder is the work I already do on my own time: <mark>find a real problem</mark>, <mark>build something that fixes it</mark>, and <mark>check it works for the people using it</mark>. I've just spent four months on a compliance platform, where getting the details right matters, and I'd like to keep working in a regulated field with a team that builds this way.</p>
+      </section>
+      <section>
+        <h2>My background</h2>
+        <p>I have a nonlinear career: about ten years in HR, consulting and executive search, then a pivot into product this year. <strong>Building with AI</strong> helped me get there. As a non-technical person, it felt like a superpower. Most recently I was a product intern at Odevo, working on a KYC/AML compliance platform. My <a href="https://veronikadergal.github.io/VD-Portfolio/">portfolio</a> has the details.</p>
+      </section>
+    </div>
+  </section>
+
+  <section data-stop="odevo" data-name="Odevo">
+    <h2 data-part="question">Tell me about a time you solved a problem for the people using your product.</h2>
+    <div data-part="answers">
+      <div data-answer>
+        <h3>Situation</h3>
+        <p>I was a product intern at Odevo from July to November 2026, working on the internal KYC/AML platform that six of the group's businesses use for compliance checks on clients. The users were compliance officers. One of their regular jobs was refreshing data in bulk. They first had to go through a file and remove the irrelevant rows by hand. They had accepted that as part of the job.</p>
+      </div>
+      <div data-answer>
+        <h3>What I did</h3>
+        <p>The platform had no product analytics, so I sat down with users and watched them work. I realised some of the steps could be removed, and that we could fix this on the product side. I talked it through with the engineers, and what I'd seen shaped what we built.</p>
+      </div>
+      <div data-answer>
+        <h3>What changed</h3>
+        <p>Five manual steps became three clicks. Users upload the file as it is, and the platform flags the irrelevant rows and removes them.</p>
+      </div>
+      <div data-answer>
+        <h3>Another example: matching historical reports</h3>
+        <p>When we moved to a new screening vendor, about 9,000 historical screening reports were kept in a secure shared folder, separate from the subjects they belonged to. In a regulated business, the history of every check has to stay available and easy to find.</p>
+        <p>Together with the engineer, I designed a workflow to match each report to the relevant subject in the new vendor's platform and attach it there. Reports the system couldn't match with confidence went to a separate screen, where compliance officers reviewed them by hand.</p>
+        <p>I ran demos with the compliance officers so they knew the review flow, then handed it over to business as usual. Each subject's screening history now sits in one place.</p>
+      </div>
+      <div data-answer data-ask>
+        <h3>How would you use this at Checkfirst?</h3>
+        <p>I'd use two sources. ScheduleAI records which rule fired and who approved each change, so the usage data shows where planners override or reject what the engine proposes. Each override is a planner telling us something the engine doesn't know yet. Then I'd sit with those planners to find out why, and check whether it's one customer's way of working or a problem across the platform.</p>
+        <p>My report matching work applies here too: every new customer brings years of audits and auditor qualifications from spreadsheets or another system, and that history has to arrive complete.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-stop="veredus" data-name="Veredus">
+    <h2 data-part="question">Tell me about something you built that changed how a team works.</h2>
+    <div data-part="answers">
+      <div data-answer>
+        <h3>Situation</h3>
+        <p>Veredus is an executive search firm. I worked on projects to find senior academic leaders for UK universities. For some of the academic hires, we had to check whether each researcher had recently published original research in the right journals. That meant opening Google Scholar profiles one by one. With about 5,000 researchers, I estimated 400 hours per project.</p>
+        <p>I thought it could be automated, but there was little enthusiasm for that. The expectation was to put our heads down and get through it quickly.</p>
+      </div>
+      <div data-answer>
+        <h3>What I did</h3>
+        <p>This was summer 2025, before vibe coding became so big. I had never heard of it, so I learned it from scratch. I wrote down the rules we all kept in our heads. Then I built my first ever tool: an automation that pulled each researcher's publications through an API and checked them against our rules, including the edge cases.</p>
+        <p>I tested it many times, checked each batch against results we had checked by hand, and worked with the team to get their feedback on edge cases.</p>
+      </div>
+      <div data-answer>
+        <h3>What changed</h3>
+        <p>About 400 hours became about 120, a drop of roughly 70%. I made sure the team had adopted the tool, then left for my holiday. While I was away, they ran about 3,000 researchers through it without me.</p>
+      </div>
+      <div data-answer data-ask>
+        <h3>How would you use this at Checkfirst?</h3>
+        <p>At Veredus, I trusted the tool because I'd checked it against results we had done by hand, and I knew it worked when the team ran it without me. I'd use the same two tests at Checkfirst.</p>
+        <p>In a pilot, I'd compare ScheduleAI's plan with the plan the customer's planners made by hand. Where they differ, I'd find out why. If the engine missed a rule, that's a fix for the team, with the customer's case as a test. If the engine found a better option, I'd show the planners why, because that's how they come to trust it.</p>
+        <p>The second test is adoption: whether planners keep using ScheduleAI once the pilot ends, and how much of its plan they accept without changes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-stop="built" data-name="This game">
+    <h2 data-part="question">How do you work with AI agents, and how do you know when they're wrong?</h2>
+    <div data-part="answers">
+      <div data-answer>
+        <h3>Situation</h3>
+        <p>This role asks for someone who builds with AI, so a cover letter felt like the wrong format. Instead, I built this game for Checkfirst with Claude Code, and capped the build at two hours.</p>
+        <p>I designed it for the people hiring for this role: busy product managers building ScheduleAI. The value for them is the questions they'd ask in a first interview, answered in about five minutes, in the order they choose, and the skill the role asks for shown rather than described.</p>
+      </div>
+      <div data-answer>
+        <h3>What I did</h3>
+        <ul>
+          <li>I acted as the product manager: I defined the user, the problem and the value, set the scope, and made the calls on what to build and what to leave out.</li>
+          <li>I briefed the agent like a teammate: the goal, the user, the constraints and what done looks like. Then I steered each iteration.</li>
+          <li>I set acceptance criteria and reviewed each build against them. The agent ran the QA in a browser. I tested it as a user on phone and desktop, reported every bug I found, and retested the fixes.</li>
+          <li>I added Amplitude product analytics to the code, so I can learn how many people visit, how long they spend, which parts of the game hold their attention, and where they drop off.</li>
+        </ul>
+      </div>
+      <div data-answer data-ask>
+        <h3>How would you use this at Checkfirst?</h3>
+        <p>I'd start with the problem: which pain or bottleneck we're removing, for whom, and what success looks like, for example fewer planner hours per month or more audits planned automatically.</p>
+        <p>Then I'd prototype early and fast. With Claude Code, a working version takes hours, so I'd put it in front of implementation managers and customers before writing the spec, and let what they do with it shape what we build.</p>
+        <p>For anything that touches customer data or the scheduling engine, I'd work closely with the engineering team on the technical and architecture decisions. That's how the report matching at Odevo worked, and it's how I like to build.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-stop="gaps" data-name="Gaps" data-final>
+    <h2 data-part="question">Where are your main gaps, and where would you need the most support from the team?</h2>
+    <div data-part="answers">
+      <div data-answer>
+        <p>The obvious gap is 2–5 years in B2B SaaS. My B2B experience comes from ten years of client work in executive search and consulting at EY, where my job was working out what a client really needed, and from four months on a compliance platform at Odevo.</p>
+        <p>The other gap is the domain: how audits are planned, how the scheme rules work, and where planners lose time. The team's knowledge would help most here, but learning it is my job. I enjoy getting into a new domain, and with AI connected to the codebase, it's much faster to understand the tech stack, the key concepts and how the product handles them.</p>
+        <p>The good news is that I'm a fast learner. What I love about product building is that every day you learn something new and build something that didn't exist yesterday. And I love removing friction from people's work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen="closing">
+    <p data-part="thanks">Thank you for taking the time to play. I hope it made reviewing this application a little easier.</p>
+    <h2>So, is it a yes?</h2>
+    <p data-part="invite">If it is, I'd love to hear from you.</p>
+    <p data-part="decide">
+      <a href="mailto:dergalv@gmail.com?subject=Checkfirst%20Product%20Builder%20role">Email me</a>
+      <a href="https://www.linkedin.com/in/veronika-dergal/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+    </p>
+  </section>
+
+</article></div>
+  <footer class="foot">
+    <a href="text.html">Read it as one page</a>
+  </footer>
+</body>
+</html>
